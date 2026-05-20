@@ -1,0 +1,44 @@
+{
+  "name": "email-response-assistant",
+  "version": "1.0.0",
+  "description": "Desktop app to draft email responses using Claude AI",
+  "main": "dist/main.js",
+  "homepage": "./",
+  "author": "Benjamin Monaco",
+  "license": "MIT",
+  "scripts": {
+    "dev": "webpack watch --mode development & electron .",
+    "build": "webpack --mode production",
+    "start": "electron .",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "anthropic": "*",
+    "react": "*",
+    "react-dom": "*",
+    "dotenv": "*"
+  },
+  "devDependencies": {
+    "@babel/core": "*",
+    "@babel/preset-env": "*",
+    "@babel/preset-react": "*",
+    "babel-loader": "*",
+    "css-loader": "*",
+    "electron": "*",
+    "electron-builder": "*",
+    "style-loader": "*",
+    "webpack": "*",
+    "webpack-cli": "*"
+  },
+  "build": {
+    "appId": "com.emailassistant.app",
+    "files": [
+      "dist/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "assets"
+    }
+  }
+}
